@@ -1,46 +1,79 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anna University CGPA Calculator</title>
+
+    <title>Royal Emerald | CGPA Calculator</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="container">
+    <div class="sparkles"></div>
 
-        <header>
-            <p class="tag">ACADEMIC PERFORMANCE</p>
+    <main class="container">
+
+        <header class="header">
+            <p class="tag">✦ ACADEMIC EXCELLENCE ✦</p>
+
             <h1>CGPA Calculator</h1>
-            <p class="subtitle">Anna University • 10 Point Grading System</p>
+
+            <p class="subtitle">
+                Anna University | 10 Point Grading System
+            </p>
         </header>
 
-        <section class="result-card">
-            <p>Your Overall CGPA</p>
+        <!-- CGPA RESULT -->
+        <section class="result-card glass">
+
+            <div class="result-icon">✧</div>
+
+            <p class="result-label">YOUR OVERALL CGPA</p>
+
             <h2 id="cgpa">0.00</h2>
-            <p id="summary">Add your subjects to calculate CGPA</p>
+
+            <p id="summary">
+                Enter your semester details to begin
+            </p>
+
             <div class="progress">
                 <div id="progressBar"></div>
             </div>
-            <small>10.00 is the maximum CGPA</small>
+
+            <small>Maximum CGPA: 10.00</small>
+
         </section>
 
+        <!-- SEMESTERS -->
         <section class="section-heading">
-            <h2>Semester Details</h2>
-            <button id="addSemester">+ Add Semester</button>
+
+            <div>
+                <p class="section-tag">ACADEMIC RECORD</p>
+                <h2>✦ Semester Details</h2>
+            </div>
+
+            <button id="addSemester" class="gold-button">
+                + Add Semester
+            </button>
+
         </section>
 
         <div id="semesterContainer"></div>
 
         <footer>
-            <p>Made for students | Anna University CGPA Calculator</p>
-            <button id="resetBtn" class="reset-btn">Reset All Data</button>
+            <p>✦ Designed for Academic Excellence ✦</p>
+
+            <button id="resetBtn" class="reset-button">
+                Reset All Data
+            </button>
         </footer>
 
-    </div>
+    </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>

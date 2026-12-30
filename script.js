@@ -1,27 +1,54 @@
 
-// Anna University grade points
 const gradePoints = {
-    "O": 10,
+    O: 10,
     "A+": 9,
-    "A": 8,
+    A: 8,
     "B+": 7,
-    "B": 6,
-    "C": 5,
-    "U": 0,
-    "RA": 0
+    B: 6,
+    C: 5,
+    U: 0,
+    RA: 0
 };
 
 // Load saved data
-let semesters = JSON.parse(
-    localStorage.getItem("annaCGPA")
-) || [{ id: 1, subjects: [] }];
+function loadData() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem("annaCGPA")
+        );
+
+        if (
+            Array.isArray(saved) &&
+            saved.every(s =>
+                Number.isInteger(s.id) &&
+                Array.isArray(s.subjects) &&
+                s.subjects.every(sub =>
+                    typeof sub.name === "string" &&
+                    Number.isFinite(sub.credit) &&
+                    Object.hasOwn(gradePoints, sub.grade)
+                )
+            )
+        ) {
+            return saved;
+        }
+    } catch (error) {
+        console.error("Could not load saved data:", error);
+    }
+
+    return [{ id: 1, subjects: [] }];
+}
+
+let semesters = loadData();
 
 let nextId = Math.max(
     0,
     ...semesters.map(s => s.id)
 ) + 1;
 
-const container = document.getElementById("semesterContainer");
+const container = document.getElementById(
+    "semesterContainer"
+);
+
 
 // Save data
 function saveData() {
@@ -31,19 +58,31 @@ function saveData() {
     );
 }
 
+
+// Check if subject is passed
+function isPassed(subject) {
+    return subject.grade !== "U" &&
+           subject.grade !== "RA";
+}
+
+
 // Calculate semester GPA
 function calculateSemesterGPA(semester) {
+
     let totalPoints = 0;
     let totalCredits = 0;
 
     semester.subjects.forEach(subject => {
-        // Only passed subjects count
-        if (subject.grade !== "U" && subject.grade !== "RA") {
+
+        if (isPassed(subject)) {
+
             totalPoints +=
-                gradePoints[subject.grade] * subject.credit;
+                gradePoints[subject.grade] *
+                subject.credit;
 
             totalCredits += subject.credit;
         }
+
     });
 
     return totalCredits > 0
@@ -51,22 +90,28 @@ function calculateSemesterGPA(semester) {
         : 0;
 }
 
+
 // Calculate overall CGPA
 function calculateCGPA() {
+
     let totalPoints = 0;
     let totalCredits = 0;
 
     semesters.forEach(semester => {
+
         semester.subjects.forEach(subject => {
 
-            if (subject.grade !== "U" && subject.grade !== "RA") {
+            if (isPassed(subject)) {
+
                 totalPoints +=
-                    gradePoints[subject.grade] * subject.credit;
+                    gradePoints[subject.grade] *
+                    subject.credit;
 
                 totalCredits += subject.credit;
             }
 
         });
+
     });
 
     return totalCredits > 0
@@ -74,168 +119,277 @@ function calculateCGPA() {
         : 0;
 }
 
-// Update main CGPA display
+
+// Update overall CGPA
 function updateCGPA() {
+
     const cgpa = calculateCGPA();
+
+    const totalSubjects = semesters.reduce(
+        (total, semester) =>
+            total + semester.subjects.length,
+        0
+    );
 
     document.getElementById("cgpa").textContent =
         cgpa.toFixed(2);
 
     document.getElementById("summary").textContent =
-        cgpa > 0
-        ? "Your cumulative academic performance"
-        : "Add your subjects to calculate CGPA";
+        totalSubjects > 0
+        ? `${totalSubjects} subjects entered | Academic performance`
+        : "Enter your semester details to begin";
 
     document.getElementById("progressBar").style.width =
         (cgpa * 10) + "%";
 }
 
+
+// Create text safely
+function createElement(tag, className, content) {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+    element.textContent = content;
+
+    return element;
+}
+
+
 // Display all semesters
 function renderSemesters() {
+
     container.innerHTML = "";
 
     semesters.forEach(semester => {
 
         const card = document.createElement("div");
+
         card.className = "semester-card";
 
-        card.innerHTML = `
-            <div class="semester-top">
-                <div>
-                    <h3>Semester ${semester.id}</h3>
-                    <p class="semester-gpa">
-                        GPA: ${calculateSemesterGPA(semester).toFixed(2)}
-                    </p>
-                </div>
 
-                <button class="delete-semester"
-                    data-semester="${semester.id}">
-                    Delete Semester
-                </button>
-            </div>
+        // Semester heading
+        const top = document.createElement("div");
+        top.className = "semester-top";
 
-            <div class="form-grid">
+        const details = document.createElement("div");
 
-                <div class="field">
-                    <label>Subject Name</label>
-                    <input type="text"
-                        class="subject-name"
-                        placeholder="Enter subject name">
-                </div>
+        const heading = createElement(
+            "h3",
+            "",
+            `Semester ${semester.id}`
+        );
 
-                <div class="field">
-                    <label>Credits</label>
-                    <input type="number"
-                        class="subject-credit"
-                        min="0.5"
-                        max="10"
-                        step="0.5"
-                        placeholder="4">
-                </div>
+        const gpa = createElement(
+            "p",
+            "semester-gpa",
+            `GPA: ${calculateSemesterGPA(semester).toFixed(2)}`
+        );
 
-                <div class="field">
-                    <label>Grade</label>
-                    <select class="subject-grade">
-                        <option value="O">O (10)</option>
-                        <option value="A+">A+ (9)</option>
-                        <option value="A">A (8)</option>
-                        <option value="B+">B+ (7)</option>
-                        <option value="B">B (6)</option>
-                        <option value="C">C (5)</option>
-                        <option value="U">U (0)</option>
-                        <option value="RA">RA (0)</option>
-                    </select>
-                </div>
+        details.append(heading, gpa);
 
-                <button class="add-subject">
-                    + Add
-                </button>
 
-            </div>
+        // Delete semester button
+        const deleteSemester = createElement(
+            "button",
+            "delete-semester",
+            "Delete Semester"
+        );
 
-            <div class="subject-list"></div>
-        `;
+        deleteSemester.addEventListener("click", () => {
 
-        // Add subject
-        card.querySelector(".add-subject")
-            .addEventListener("click", () => {
+            if (!confirm(
+                `Delete Semester ${semester.id}?`
+            )) return;
 
-                const name = card.querySelector(
-                    ".subject-name"
-                ).value.trim();
+            semesters = semesters.filter(
+                s => s.id !== semester.id
+            );
 
-                const credit = Number(card.querySelector(
-                    ".subject-credit"
-                ).value);
+            saveData();
+            renderSemesters();
 
-                const grade = card.querySelector(
-                    ".subject-grade"
-                ).value;
+        });
 
-                if (!name || !credit || credit <= 0) {
-                    alert("Enter a subject name and valid credits.");
-                    return;
-                }
+        top.append(details, deleteSemester);
 
-                semester.subjects.push({
-                    name,
-                    credit,
-                    grade
-                });
 
-                saveData();
-                renderSemesters();
+        // Form
+        const form = document.createElement("div");
+        form.className = "form-grid";
+
+
+        // Subject name
+        const nameField = document.createElement("div");
+        nameField.className = "field";
+
+        const nameLabel = createElement(
+            "label", "", "Subject Name"
+        );
+
+        const nameInput = document.createElement("input");
+
+        nameInput.type = "text";
+        nameInput.className = "subject-name";
+        nameInput.placeholder = "Enter subject name";
+        nameInput.maxLength = 80;
+
+        nameField.append(nameLabel, nameInput);
+
+
+        // Credits
+        const creditField = document.createElement("div");
+        creditField.className = "field";
+
+        const creditLabel = createElement(
+            "label", "", "Credits"
+        );
+
+        const creditInput = document.createElement("input");
+
+        creditInput.type = "number";
+        creditInput.className = "subject-credit";
+        creditInput.placeholder = "4";
+        creditInput.min = "0.5";
+        creditInput.max = "10";
+        creditInput.step = "0.5";
+
+        creditField.append(creditLabel, creditInput);
+
+
+        // Grade
+        const gradeField = document.createElement("div");
+        gradeField.className = "field";
+
+        const gradeLabel = createElement(
+            "label", "", "Grade"
+        );
+
+        const gradeSelect = document.createElement("select");
+        gradeSelect.className = "subject-grade";
+
+        Object.entries(gradePoints).forEach(
+            ([grade, point]) => {
+
+                const option = document.createElement("option");
+
+                option.value = grade;
+                option.textContent = `${grade} (${point})`;
+
+                gradeSelect.appendChild(option);
+
+            }
+        );
+
+        gradeField.append(gradeLabel, gradeSelect);
+
+
+        // Add subject button
+        const addSubject = createElement(
+            "button",
+            "add-subject",
+            "+ Add Subject"
+        );
+
+        addSubject.addEventListener("click", () => {
+
+            const name = nameInput.value.trim();
+
+            const credit = Number(creditInput.value);
+
+            const grade = gradeSelect.value;
+
+            if (!name) {
+                alert("Please enter subject name!");
+                nameInput.focus();
+                return;
+            }
+
+            if (
+                !Number.isFinite(credit) ||
+                credit < 0.5 ||
+                credit > 10 ||
+                !Number.isInteger(credit * 2)
+            ) {
+                alert("Enter valid credits (0.5 to 10, in 0.5 increments)!");
+                creditInput.focus();
+                return;
+            }
+
+            semester.subjects.push({
+                name,
+                credit,
+                grade
             });
 
-        // Delete semester
-        card.querySelector(".delete-semester")
-            .addEventListener("click", () => {
+            saveData();
+            renderSemesters();
 
-                semesters = semesters.filter(
-                    s => s.id !== semester.id
-                );
+        });
 
-                saveData();
-                renderSemesters();
-            });
 
-        // Display subjects
-        const subjectList = card.querySelector(".subject-list");
+        form.append(
+            nameField,
+            creditField,
+            gradeField,
+            addSubject
+        );
+
+
+        // Subject list
+        const subjectList = document.createElement("div");
+        subjectList.className = "subject-list";
+
 
         semester.subjects.forEach((subject, index) => {
 
             const row = document.createElement("div");
             row.className = "subject";
 
-            const info = document.createElement("span");
-            info.textContent =
-                `${subject.name} | ${subject.credit} Credits | Grade: ${subject.grade}`;
+            const info = createElement(
+                "span",
+                "subject-info",
+                `${subject.name} | ${subject.credit} Credits | Grade: ${subject.grade}`
+            );
 
-            const status = document.createElement("small");
-            status.textContent =
-                subject.grade === "U" || subject.grade === "RA"
-                ? "Not counted"
-                : "Passed";
+            const status = createElement(
+                "small",
+                "subject-status",
+                isPassed(subject) ? "Passed" : "Not counted"
+            );
 
-            const remove = document.createElement("button");
-            remove.className = "delete-btn";
-            remove.textContent = "Delete";
+            const remove = createElement(
+                "button",
+                "delete-btn",
+                "Delete"
+            );
 
             remove.addEventListener("click", () => {
+
                 semester.subjects.splice(index, 1);
+
                 saveData();
                 renderSemesters();
+
             });
 
             row.append(info, status, remove);
+
             subjectList.appendChild(row);
+
         });
 
+
+        card.append(top, form, subjectList);
+
         container.appendChild(card);
+
     });
 
     updateCGPA();
+
 }
+
 
 // Add semester
 document.getElementById("addSemester")
@@ -248,20 +402,34 @@ document.getElementById("addSemester")
 
         saveData();
         renderSemesters();
+
     });
 
-// Reset application
+
+// Reset all data
 document.getElementById("resetBtn")
     .addEventListener("click", () => {
 
-        if (confirm("Are you sure you want to delete all data?")) {
-            semesters = [{ id: 1, subjects: [] }];
+        if (confirm(
+            "Are you sure you want to delete all semester records?"
+        )) {
+
+            semesters = [
+                {
+                    id: 1,
+                    subjects: []
+                }
+            ];
+
             nextId = 2;
 
             saveData();
             renderSemesters();
+
         }
+
     });
+
 
 // Start application
 renderSemesters();
