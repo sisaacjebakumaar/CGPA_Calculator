@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anna University CGPA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <p class="tag">ACADEMIC PERFORMANCE</p>
+            <h1>CGPA Calculator</h1>
+            <p class="subtitle">Anna University • 10 Point Grading System</p>
+        </header>
+
+        <section class="result-card">
+            <p>Your Overall CGPA</p>
+            <h2 id="cgpa">0.00</h2>
+            <p id="summary">Add your subjects to calculate CGPA</p>
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+            <small>10.00 is the maximum CGPA</small>
+        </section>
+
+        <section class="section-heading">
+            <h2>Semester Details</h2>
+            <button id="addSemester">+ Add Semester</button>
+        </section>
+
+        <div id="semesterContainer"></div>
+
+        <footer>
+            <p>Made for students | Anna University CGPA Calculator</p>
+            <button id="resetBtn" class="reset-btn">Reset All Data</button>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
