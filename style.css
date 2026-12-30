@@ -10,11 +10,11 @@
 body {
     font-family: 'Poppins', sans-serif;
     min-height: 100vh;
-    color: white;
+    color: #F8F5EA;
     background:
-        radial-gradient(circle at top left, #46317e, transparent 40%),
-        radial-gradient(circle at bottom right, #164b70, transparent 40%),
-        #101326;
+        radial-gradient(circle at top left, #51401b, transparent 40%),
+        radial-gradient(circle at bottom right, #332813, transparent 40%),
+        #101010;
     padding: 40px 20px;
 }
 
@@ -29,7 +29,7 @@ header {
 }
 
 .tag {
-    color: #bba8ff;
+    color: #D4AF37;
     font-size: 12px;
     letter-spacing: 3px;
     margin-bottom: 10px;
@@ -37,38 +37,39 @@ header {
 
 h1 {
     font-size: 38px;
+    color: #F5DE9A;
 }
 
 .subtitle {
-    color: #b9b8d0;
+    color: #AAA18B;
     margin-top: 8px;
 }
 
 .result-card {
     padding: 35px;
     text-align: center;
-    border: 1px solid #ffffff30;
+    border: 1px solid #8C713580;
     border-radius: 22px;
-    background: #ffffff12;
+    background: #D4AF3712;
     backdrop-filter: blur(18px);
-    box-shadow: 0 15px 40px #00000030;
+    box-shadow: 0 15px 40px #00000050;
     margin-bottom: 35px;
 }
 
 .result-card h2 {
     font-size: 65px;
-    color: #c5b4ff;
+    color: #D4AF37;
     margin: 10px 0;
 }
 
 .result-card p {
-    color: #d0cce6;
+    color: #D6CBAE;
 }
 
 .result-card small {
     display: block;
     margin-top: 12px;
-    color: #aaa8c4;
+    color: #AAA18B;
 }
 
 .progress {
@@ -84,7 +85,7 @@ h1 {
 #progressBar {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #9674ff, #54c9e8);
+    background: linear-gradient(90deg, #A67C00, #F5DE9A);
     transition: width 0.4s;
 }
 
@@ -97,24 +98,24 @@ h1 {
 }
 
 button {
-    border: none;
+    border: 1px solid #E4C56A;
     padding: 11px 18px;
     border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
     font-weight: 600;
-    color: white;
-    background: linear-gradient(135deg, #7958e8, #4d8eea);
+    color: #17130A;
+    background: linear-gradient(135deg, #B88A18, #F5DE9A);
 }
 
 button:hover {
-    opacity: 0.85;
+    filter: brightness(1.12);
 }
 
 .semester-card {
-    background: #ffffff12;
+    background: #D4AF3710;
     backdrop-filter: blur(15px);
-    border: 1px solid #ffffff25;
+    border: 1px solid #8C713550;
     padding: 25px;
     border-radius: 18px;
     margin-bottom: 22px;
@@ -129,10 +130,11 @@ button:hover {
 
 .semester-top h3 {
     font-size: 20px;
+    color: #F5DE9A;
 }
 
 .semester-gpa {
-    color: #bba8ff;
+    color: #D4AF37;
     font-size: 14px;
 }
 
@@ -145,7 +147,7 @@ button:hover {
 
 .field label {
     display: block;
-    color: #c6c4da;
+    color: #D6CBAE;
     font-size: 12px;
     margin-bottom: 7px;
 }
@@ -153,21 +155,21 @@ button:hover {
 input, select {
     width: 100%;
     padding: 12px;
-    color: white;
-    background: #ffffff12;
-    border: 1px solid #ffffff35;
+    color: #F8F5EA;
+    background: #17150F;
+    border: 1px solid #8C713570;
     border-radius: 9px;
     outline: none;
     font-family: inherit;
 }
 
 select option {
-    background: #24213e;
+    background: #24211A;
     color: white;
 }
 
 input:focus, select:focus {
-    border-color: #a995ff;
+    border-color: #D4AF37;
 }
 
 .add-subject {
@@ -185,35 +187,34 @@ input:focus, select:focus {
     align-items: center;
     gap: 10px;
     padding: 13px;
-    border-top: 1px solid #ffffff20;
+    border-top: 1px solid #8C713550;
     font-size: 13px;
 }
 
 .subject small {
-    color: #b9b8d0;
+    color: #D4AF37;
 }
 
-.delete-btn {
+.delete-btn, .delete-semester {
     padding: 7px 10px;
-    background: #d94f6970;
-    font-size: 11px;
-}
-
-.delete-semester {
-    background: #d94f6970;
+    background: #713C35;
+    border: 1px solid #A75A4C;
+    color: white;
     font-size: 11px;
 }
 
 footer {
     text-align: center;
-    color: #aaa8c4;
+    color: #AAA18B;
     padding: 30px 0;
     font-size: 12px;
 }
 
 .reset-btn {
     margin-top: 15px;
-    background: #d94f6970;
+    background: #713C35;
+    border-color: #A75A4C;
+    color: white;
 }
 
 @media (max-width: 650px) {
