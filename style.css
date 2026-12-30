@@ -1,0 +1,239 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: white;
+    background:
+        radial-gradient(circle at top left, #46317e, transparent 40%),
+        radial-gradient(circle at bottom right, #164b70, transparent 40%),
+        #101326;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #bba8ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+.subtitle {
+    color: #b9b8d0;
+    margin-top: 8px;
+}
+
+.result-card {
+    padding: 35px;
+    text-align: center;
+    border: 1px solid #ffffff30;
+    border-radius: 22px;
+    background: #ffffff12;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 40px #00000030;
+    margin-bottom: 35px;
+}
+
+.result-card h2 {
+    font-size: 65px;
+    color: #c5b4ff;
+    margin: 10px 0;
+}
+
+.result-card p {
+    color: #d0cce6;
+}
+
+.result-card small {
+    display: block;
+    margin-top: 12px;
+    color: #aaa8c4;
+}
+
+.progress {
+    width: 100%;
+    max-width: 350px;
+    height: 8px;
+    background: #ffffff20;
+    border-radius: 20px;
+    margin: 20px auto 0;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #9674ff, #54c9e8);
+    transition: width 0.4s;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #7958e8, #4d8eea);
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.semester-card {
+    background: #ffffff12;
+    backdrop-filter: blur(15px);
+    border: 1px solid #ffffff25;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+}
+
+.semester-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.semester-top h3 {
+    font-size: 20px;
+}
+
+.semester-gpa {
+    color: #bba8ff;
+    font-size: 14px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.field label {
+    display: block;
+    color: #c6c4da;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: #ffffff12;
+    border: 1px solid #ffffff35;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+}
+
+select option {
+    background: #24213e;
+    color: white;
+}
+
+input:focus, select:focus {
+    border-color: #a995ff;
+}
+
+.add-subject {
+    padding: 12px 15px;
+    white-space: nowrap;
+}
+
+.subject-list {
+    margin-top: 20px;
+}
+
+.subject {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border-top: 1px solid #ffffff20;
+    font-size: 13px;
+}
+
+.subject small {
+    color: #b9b8d0;
+}
+
+.delete-btn {
+    padding: 7px 10px;
+    background: #d94f6970;
+    font-size: 11px;
+}
+
+.delete-semester {
+    background: #d94f6970;
+    font-size: 11px;
+}
+
+footer {
+    text-align: center;
+    color: #aaa8c4;
+    padding: 30px 0;
+    font-size: 12px;
+}
+
+.reset-btn {
+    margin-top: 15px;
+    background: #d94f6970;
+}
+
+@media (max-width: 650px) {
+    h1 {
+        font-size: 29px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .semester-card {
+        padding: 16px;
+    }
+
+    .subject {
+        flex-wrap: wrap;
+    }
+}
